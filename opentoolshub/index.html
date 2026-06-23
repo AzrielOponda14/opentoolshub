@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Open Tools Hub - Free, open-source collection of useful web tools. Color picker, password generator, lorem ipsum, UDim2 calculator and more.">
+    <meta name="keywords" content="online tools, color picker, password generator, lorem ipsum, udim2 calculator, free tools, web utilities">
+    <meta name="author" content="Open Tools Hub">
+    
+    <!-- Open Graph / Social -->
+    <meta property="og:title" content="Open Tools Hub">
+    <meta property="og:description" content="Free open-source web tools for developers and creators.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourusername.github.io/opentoolshub">
+    <meta property="og:image" content="https://picsum.photos/id/1015/1200/630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Open Tools Hub">
+    <meta name="twitter:description" content="Free open-source web tools.">
+
+    <title>Open Tools Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: 234 179 8;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .tool-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .modal {
+            animation: modalPop 0.3s ease forwards;
+        }
+        
+        @keyframes modalPop {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .search-input {
+            transition: all 0.2s ease;
+        }
+        
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-950 text-zinc-100 min-h-screen">
+    <!-- HEADER -->
+    <header class="border-b border-zinc-800 bg-zinc-950 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 bg-yellow-500 rounded-2xl flex items-center justify-center text-zinc-950 font-bold text-2xl logo-font">O</div>
+                <div>
+                    <span class="text-2xl font-semibold tracking-tighter logo-font">Open Tools</span>
+                    <span class="text-yellow-500 text-2xl font-semibold tracking-tighter logo-font">Hub</span>
+                </div>
+            </div>
+            
+            <!-- Search -->
+            <div class="flex-1 max-w-xl mx-8">
+                <div class="relative">
+                    <input 
+                        id="search-input"
+                        type="text" 
+                        placeholder="Search tools... (color, password, lorem...)"
+                        class="search-input w-full bg-zinc-900 border border-zinc-700 focus:border-yellow-500 rounded-3xl px-6 py-3 text-sm outline-none pl-12"
+                    >
+                    <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-zinc-500"></i>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-x-4">
+                <!-- Theme Toggle -->
+                <button onclick="toggleTheme()" 
+                        class="w-10 h-10 flex items-center justify-center hover:bg-zinc-900 rounded-2xl text-xl transition-colors">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+                
+                <!-- GitHub -->
+                <a href="https://github.com/yourusername/opentoolshub" 
+                   target="_blank"
+                   class="flex items-center gap-x-2 px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-3xl text-sm font-medium transition-colors">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Fork on GitHub</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="bg-gradient-to-br from-zinc-900 to-zinc-950 py-16 border-b border-zinc-800">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-x-2 bg-yellow-500/10 text-yellow-400 text-sm font-medium px-4 py-2 rounded-3xl mb-6">
+                <i class="fa-solid fa-wrench"></i>
+                <span>100% Free &amp; Open Source</span>
+            </div>
+            <h1 class="text-6xl font-bold tracking-tighter logo-font mb-4">Everyday Tools.<br><span class="text-yellow-500">Instantly.</span></h1>
+            <p class="text-xl text-zinc-400 max-w-lg mx-auto">A beautiful collection of developer and creator utilities. No sign-up. No tracking. Just tools.</p>
+            
+            <div class="flex justify-center gap-x-6 mt-10">
+                <button onclick="document.getElementById('tools-section').scrollIntoView({ behavior: 'smooth' })" 
+                        class="px-8 py-4 bg-yellow-500 hover:bg-yellow-400 transition-colors text-zinc-950 font-semibold rounded-3xl flex items-center gap-x-2">
+                    <span>Browse Tools</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                </button>
+                <a href="https://github.com/yourusername/opentoolshub" target="_blank"
+                   class="px-8 py-4 border border-zinc-700 hover:border-zinc-400 transition-colors rounded-3xl flex items-center gap-x-2">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Star on GitHub</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOLS SECTION -->
+    <section id="tools-section" class="max-w-7xl mx-auto px-6 py-16">
+        <div class="flex items-end justify-between mb-10">
+            <div>
+                <h2 class="text-4xl font-semibold tracking-tight">Tools</h2>
+                <p class="text-zinc-400">Pick what you need</p>
+            </div>
+            <div class="text-sm text-zinc-500">
+                <span id="tool-count">4</span> tools
+            </div>
+        </div>
+
+        <!-- Tool Grid -->
+        <div id="tools-grid" class="tool-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 border-t border-zinc-800 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-7 h-7 bg-yellow-500 rounded-2xl flex items-center justify-center text-zinc-950 text-xl">O</div>
+                    <span class="font-medium">Open Tools Hub</span>
+                </div>
+                
+                <div class="text-zinc-500 text-sm text-center md:text-right">
+                    <p>Made with ❤️ for the open web • MIT Licensed</p>
+                    <p class="mt-1">Deployed on GitHub Pages</p>
+                </div>
+                
+                <div class="flex gap-x-6 text-2xl text-zinc-400">
+                    <a href="https://github.com/yourusername/opentoolshub" target="_blank" class="hover:text-yellow-400 transition-colors"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <!-- UDim2 Calculator Modal -->
+    <div id="modal-udim2" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xl z-[100] flex items-center justify-center">
+        <div class="modal bg-zinc-900 w-full max-w-md mx-4 rounded-3xl overflow-hidden border border-zinc-700">
+            <div class="px-8 pt-6 pb-4 border-b border-zinc-700 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <span class="text-3xl">📐</span>
+                    <div>
+                        <h3 class="font-semibold text-xl">UDim2 Calculator</h3>
+                        <p class="text-xs text-zinc-500">Roblox UI positioning</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-udim2')" class="text-3xl text-zinc-400 hover:text-white">×</button>
+            </div>
+            
+            <div class="p-8 space-y-8">
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-zinc-500 mb-2">X Scale</label>
+                        <input id="xscale" type="number" value="0" step="0.01" 
+                               class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 text-3xl font-mono focus:outline-none focus:border-yellow-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-zinc-500 mb-2">X Offset</label>
+                        <input id="xoffset" type="number" value="0" 
+                               class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 text-3xl font-mono focus:outline-none focus:border-yellow-500">
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-zinc-500 mb-2">Y Scale</label>
+                        <input id="yscale" type="number" value="0" step="0.01" 
+                               class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 text-3xl font-mono focus:outline-none focus:border-yellow-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs uppercase tracking-widest text-zinc-500 mb-2">Y Offset</label>
+                        <input id="yoffset" type="number" value="0" 
+                               class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4 text-3xl font-mono focus:outline-none focus:border-yellow-500">
+                    </div>
+                </div>
+                
+                <div class="bg-zinc-950 border border-zinc-700 rounded-3xl p-6">
+                    <div class="text-xs uppercase tracking-widest text-zinc-500 mb-3">Result</div>
+                    <div id="udim2-result" class="font-mono text-2xl text-yellow-400 break-all">UDim2.new(0, 0, 0, 0)</div>
+                </div>
+                
+                <!-- Preview -->
+                <div class="bg-zinc-950 border border-dashed border-zinc-600 rounded-3xl p-8 relative h-48 flex items-center justify-center overflow-hidden">
+                    <div id="udim2-preview" 
+                         class="bg-yellow-500/20 border border-yellow-400 w-1/2 h-1/2 rounded-2xl flex items-center justify-center text-xs text-center leading-tight transition-all">
+                        Your UI Element
+                    </div>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t border-zinc-700 flex gap-3">
+                <button onclick="copyUdim2()" 
+                        class="flex-1 py-4 bg-zinc-800 hover:bg-zinc-700 rounded-3xl text-sm font-medium">📋 Copy UDim2</button>
+                <button onclick="closeModal('modal-udim2')" 
+                        class="flex-1 py-4 border border-zinc-700 hover:bg-zinc-800 rounded-3xl text-sm font-medium">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Color Picker Modal -->
+    <div id="modal-color" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xl z-[100] flex items-center justify-center">
+        <div class="modal bg-zinc-900 w-full max-w-lg mx-4 rounded-3xl overflow-hidden border border-zinc-700">
+            <div class="px-8 pt-6 pb-4 border-b border-zinc-700 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <span class="text-3xl">🎨</span>
+                    <div>
+                        <h3 class="font-semibold text-xl">Color Picker</h3>
+                        <p class="text-xs text-zinc-500">Hex • RGB • HSL</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-color')" class="text-3xl text-zinc-400 hover:text-white">×</button>
+            </div>
+            
+            <div class="p-8 space-y-8">
+                <div class="flex justify-center">
+                    <input id="color-input" type="color" value="#eab308" 
+                           class="w-52 h-52 rounded-3xl overflow-hidden cursor-pointer shadow-2xl">
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 text-sm">
+                    <div>
+                        <div class="text-zinc-500 text-xs mb-1">HEX</div>
+                        <div id="hex-value" onclick="copyText(this)" class="font-mono bg-zinc-800 p-3 rounded-2xl cursor-pointer">#eab308</div>
+                    </div>
+                    <div>
+                        <div class="text-zinc-500 text-xs mb-1">RGB</div>
+                        <div id="rgb-value" onclick="copyText(this)" class="font-mono bg-zinc-800 p-3 rounded-2xl cursor-pointer">234 179 8</div>
+                    </div>
+                    <div>
+                        <div class="text-zinc-500 text-xs mb-1">HSL</div>
+                        <div id="hsl-value" onclick="copyText(this)" class="font-mono bg-zinc-800 p-3 rounded-2xl cursor-pointer">48 96% 55%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lorem Ipsum Modal -->
+    <div id="modal-lorem" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xl z-[100] flex items-center justify-center">
+        <div class="modal bg-zinc-900 w-full max-w-2xl mx-4 rounded-3xl overflow-hidden border border-zinc-700">
+            <div class="px-8 pt-6 pb-4 border-b border-zinc-700 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <span class="text-3xl">📝</span>
+                    <div>
+                        <h3 class="font-semibold text-xl">Lorem Ipsum Generator</h3>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-lorem')" class="text-3xl text-zinc-400 hover:text-white">×</button>
+            </div>
+            
+            <div class="p-8">
+                <div class="flex gap-6 mb-8">
+                    <div class="flex-1">
+                        <label class="block text-sm text-zinc-400 mb-2">Paragraphs</label>
+                        <input id="lorem-count" type="number" value="3" min="1" max="20" 
+                               class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4">
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-sm text-zinc-400 mb-2">Words per paragraph</label>
+                        <select id="lorem-length" class="w-full bg-zinc-800 border border-zinc-700 rounded-2xl px-5 py-4">
+                            <option value="short">Short (~25 words)</option>
+                            <option value="medium" selected>Medium (~50 words)</option>
+                            <option value="long">Long (~100 words)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button onclick="generateLorem()" 
+                        class="w-full py-5 bg-yellow-500 hover:bg-yellow-400 text-zinc-950 font-semibold rounded-3xl mb-8">Generate Text</button>
+                
+                <textarea id="lorem-output" rows="12" readonly
+                          class="w-full bg-zinc-950 border border-zinc-700 rounded-3xl p-6 font-serif text-zinc-300 resize-y"></textarea>
+                
+                <div class="flex gap-3 mt-6">
+                    <button onclick="copyLorem()" 
+                            class="flex-1 py-4 border border-zinc-700 hover:bg-zinc-800 rounded-3xl">Copy to Clipboard</button>
+                    <button onclick="closeModal('modal-lorem')" 
+                            class="flex-1 py-4 bg-zinc-800 hover:bg-zinc-700 rounded-3xl">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Generator Modal -->
+    <div id="modal-password" class="hidden fixed inset-0 bg-black/70 backdrop-blur-xl z-[100] flex items-center justify-center">
+        <div class="modal bg-zinc-900 w-full max-w-md mx-4 rounded-3xl overflow-hidden border border-zinc-700">
+            <div class="px-8 pt-6 pb-4 border-b border-zinc-700 flex items-center justify-between">
+                <div class="flex items-center gap-x-3">
+                    <span class="text-3xl">🔑</span>
+                    <div>
+                        <h3 class="font-semibold text-xl">Password Generator</h3>
+                    </div>
+                </div>
+                <button onclick="closeModal('modal-password')" class="text-3xl text-zinc-400 hover:text-white">×</button>
+            </div>
+            
+            <div class="p-8 space-y-8">
+                <div>
+                    <div class="flex justify-between text-sm mb-3">
+                        <span class="text-zinc-400">Length: <span id="length-val" class="font-mono text-yellow-400">16</span></span>
+                    </div>
+                    <input type="range" id="pass-length" min="6" max="64" value="16" 
+                           oninput="document.getElementById('length-val').textContent = this.value"
+                           class="w-full accent-yellow-500">
+                </div>
+                
+                <div class="space-y-4">
+                    <label class="flex items-center gap-3">
+                        <input type="checkbox" id="upper" checked class="w-5 h-5 accent-yellow-500">
+                        <span class="text-sm">Uppercase (A-Z)</span>
+                    </label>
+                    <label class="flex items-center gap-3">
+                        <input type="checkbox" id="lower" checked class="w-5 h-5 accent-yellow-500">
+                        <span class="text-sm">Lowercase (a-z)</span>
+                    </label>
+                    <label class="flex items-center gap-3">
+                        <input type="checkbox" id="numbers" checked class="w-5 h-5 accent-yellow-500">
+                        <span class="text-sm">Numbers (0-9)</span>
+                    </label>
+                    <label class="flex items-center gap-3">
+                        <input type="checkbox" id="symbols" checked class="w-5 h-5 accent-yellow-500">
+                        <span class="text-sm">Symbols (!@#$...)</span>
+                    </label>
+                </div>
+                
+                <div class="bg-zinc-950 border border-zinc-700 rounded-3xl p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <div id="password-output" class="font-mono text-lg break-all text-yellow-300">••••••••••••••••</div>
+                    </div>
+                    <button onclick="generatePassword()" 
+                            class="w-full py-3 bg-zinc-800 hover:bg-zinc-700 rounded-2xl text-sm">🔄 Generate New</button>
+                </div>
+                
+                <button onclick="copyPassword()" 
+                        class="w-full py-5 bg-yellow-500 hover:bg-yellow-400 text-zinc-950 font-semibold rounded-3xl">Copy Password</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script init
+        function initTailwind() {
+            // Already included via CDN
+        }
+        
+        // Tool data
+        const tools = [
+            {
+                id: "udim2",
+                title: "UDim2 Calculator",
+                emoji: "📐",
+                desc: "Quick Roblox UDim2 generator with live preview",
+                color: "from-amber-400 to-yellow-600"
+            },
+            {
+                id: "color",
+                title: "Color Picker",
+                emoji: "🎨",
+                desc: "Instant HEX, RGB, HSL conversion and copy",
+                color: "from-violet-400 to-fuchsia-500"
+            },
+            {
+                id: "lorem",
+                title: "Lorem Ipsum",
+                emoji: "📝",
+                desc: "Generate placeholder text for your designs",
+                color: "from-emerald-400 to-teal-500"
+            },
+            {
+                id: "password",
+                title: "Password Generator",
+                emoji: "🔑",
+                desc: "Strong secure passwords instantly",
+                color: "from-rose-400 to-pink-500"
+            }
+        ]
+        
+        // Render tools
+        function renderTools(filteredTools) {
+            const grid = document.getElementById('tools-grid')
+            grid.innerHTML = ''
+            
+            filteredTools.forEach(tool => {
+                const cardHTML = `
+                    <div onclick="openTool('${tool.id}')" 
+                         class="tool-card bg-zinc-900 border border-zinc-800 hover:border-yellow-500/30 rounded-3xl p-8 cursor-pointer group">
+                        <div class="w-14 h-14 bg-gradient-to-br ${tool.color} text-4xl rounded-2xl flex items-center justify-center mb-6 transition-transform group-active:scale-90">
+                            ${tool.emoji}
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-2">${tool.title}</h3>
+                        <p class="text-zinc-400 text-[15px] leading-relaxed">${tool.desc}</p>
+                        <div class="mt-8 text-yellow-400 text-sm inline-flex items-center gap-x-2 group-hover:gap-x-3 transition-all">
+                            Open tool 
+                            <span class="text-xl">→</span>
+                        </div>
+                    </div>
+                `
+                grid.innerHTML += cardHTML
+            })
+            
+            document.getElementById('tool-count').textContent = filteredTools.length
+        }
+        
+        // Open tool modal
+        function openTool(id) {
+            document.getElementById(`modal-${id}`).classList.remove('hidden')
+            document.getElementById(`modal-${id}`).classList.add('flex')
+            
+            // Auto actions
+            if (id === 'color') {
+                setTimeout(() => {
+                    updateColorValues()
+                }, 300)
+            } else if (id === 'password') {
+                generatePassword()
+            } else if (id === 'udim2') {
+                setTimeout(() => setupUdim2Listeners(), 300)
+            }
+        }
+        
+        function closeModal(id) {
+            const modal = document.getElementById(id)
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+        
+        // UDim2
+        function setupUdim2Listeners() {
+            const inputs = ['xscale', 'xoffset', 'yscale', 'yoffset']
+            inputs.forEach(id => {
+                const el = document.getElementById(id)
+                if (el) el.addEventListener('input', updateUdim2)
+            })
+            updateUdim2()
+        }
+        
+        function updateUdim2() {
+            const xs = parseFloat(document.getElementById('xscale').value) || 0
+            const xo = parseInt(document.getElementById('xoffset').value) || 0
+            const ys = parseFloat(document.getElementById('yscale').value) || 0
+            const yo = parseInt(document.getElementById('yoffset').value) || 0
+            
+            const result = `UDim2.new(${xs}, ${xo}, ${ys}, ${yo})`
+            document.getElementById('udim2-result').textContent = result
+            
+            // Preview
+            const preview = document.getElementById('udim2-preview')
+            const scaleX = Math.min(Math.max(xs * 300 + xo, 40), 380)
+            const scaleY = Math.min(Math.max(ys * 120 + yo, 40), 180)
+            preview.style.width = `${scaleX}px`
+            preview.style.height = `${scaleY}px`
+        }
+        
+        function copyUdim2() {
+            const text = document.getElementById('udim2-result').textContent
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('UDim2 copied!')
+            })
+        }
+        
+        // Color Picker
+        function updateColorValues() {
+            const picker = document.getElementById('color-input')
+            
+            function update() {
+                const hex = picker.value
+                document.getElementById('hex-value').textContent = hex.toUpperCase()
+                
+                // RGB
+                const r = parseInt(hex.substr(1,2), 16)
+                const g = parseInt(hex.substr(3,2), 16)
+                const b = parseInt(hex.substr(5,2), 16)
+                document.getElementById('rgb-value').textContent = `${r} ${g} ${b}`
+                
+                // HSL
+                const hsl = rgbToHsl(r, g, b)
+                document.getElementById('hsl-value').textContent = `${hsl.h} ${hsl.s}% ${hsl.l}%`
+            }
+            
+            picker.addEventListener('input', update)
+            update()
+        }
+        
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+            
+            if (max === min) {
+                h = s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+            return {
+                h: Math.round(h * 360),
+                s: Math.round(s * 100),
+                l: Math.round(l * 100)
+            }
+        }
+        
+        // Lorem
+        const loremBase = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        
+        function generateLorem() {
+            const count = parseInt(document.getElementById('lorem-count').value) || 3
+            const lengthMode = document.getElementById('lorem-length').value
+            let output = ''
+            
+            let multiplier = lengthMode === 'short' ? 0.5 : lengthMode === 'medium' ? 1 : 2
+            
+            for (let i = 0; i < count; i++) {
+                let para = loremBase
+                if (multiplier !== 1) {
+                    para = para.repeat(Math.ceil(multiplier)).substring(0, Math.floor(para.length * multiplier))
+                }
+                output += para + '\n\n'
+            }
+            
+            document.getElementById('lorem-output').value = output.trim()
+        }
+        
+        function copyLorem() {
+            const text = document.getElementById('lorem-output').value
+            if (!text) return
+            navigator.clipboard.writeText(text).then(() => showToast('Lorem copied!'))
+        }
+        
+        // Password
+        function generatePassword() {
+            const length = parseInt(document.getElementById('pass-length').value)
+            const hasUpper = document.getElementById('upper').checked
+            const hasLower = document.getElementById('lower').checked
+            const hasNum = document.getElementById('numbers').checked
+            const hasSym = document.getElementById('symbols').checked
+            
+            let chars = ''
+            if (hasLower) chars += 'abcdefghijklmnopqrstuvwxyz'
+            if (hasUpper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+            if (hasNum) chars += '0123456789'
+            if (hasSym) chars += '!@#$%^&*()_+-=[]{}|;:,.<>/?'
+            
+            if (!chars) chars = 'abcdefghijklmnopqrstuvwxyz'
+            
+            let password = ''
+            for (let i = 0; i < length; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length))
+            }
+            
+            document.getElementById('password-output').textContent = password
+        }
+        
+        function copyPassword() {
+            const pass = document.getElementById('password-output').textContent
+            if (pass.includes('•')) return
+            navigator.clipboard.writeText(pass).then(() => {
+                showToast('Password copied to clipboard!')
+            })
+        }
+        
+        // Search
+        function setupSearch() {
+            const input = document.getElementById('search-input')
+            input.addEventListener('input', () => {
+                const term = input.value.toLowerCase().trim()
+                
+                const filtered = tools.filter(tool => 
+                    tool.title.toLowerCase().includes(term) ||
+                    tool.desc.toLowerCase().includes(term)
+                )
+                
+                renderTools(filtered.length ? filtered : tools)
+            })
+        }
+        
+        // Theme
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark')
+                localStorage.theme = 'light'
+                document.getElementById('theme-icon').classList.replace('fa-moon', 'fa-sun')
+            } else {
+                document.documentElement.classList.add('dark')
+                localStorage.theme = 'dark'
+                document.getElementById('theme-icon').classList.replace('fa-sun', 'fa-moon')
+            }
+        }
+        
+        // Toast
+        function showToast(message) {
+            const toast = document.createElement('div')
+            toast.style.position = 'fixed'
+            toast.style.bottom = '24px'
+            toast.style.left = '50%'
+            toast.style.transform = 'translateX(-50%)'
+            toast.style.backgroundColor = '#18181b'
+            toast.style.color = '#fde047'
+            toast.style.padding = '16px 28px'
+            toast.style.borderRadius = '9999px'
+            toast.style.border = '1px solid #3f3f46'
+            toast.style.zIndex = '9999'
+            toast.style.whiteSpace = 'nowrap'
+            toast.style.boxShadow = '0 10px 15px -3px rgb(0 0 0)'
+            toast.textContent = message
+            document.body.appendChild(toast)
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s ease'
+                toast.style.opacity = '0'
+                toast.style.transform = 'translateX(-50%) translateY(20px)'
+                setTimeout(() => toast.remove(), 300)
+            }, 2200)
+        }
+        
+        function copyText(el) {
+            navigator.clipboard.writeText(el.textContent).then(() => {
+                const orig = el.textContent
+                el.textContent = '✓ Copied'
+                setTimeout(() => el.textContent = orig, 1400)
+            })
+        }
+        
+        // Initialize everything
+        function initialize() {
+            // Render all tools
+            renderTools(tools)
+            
+            // Search
+            setupSearch()
+            
+            // Theme check
+            if (localStorage.theme === 'light') {
+                document.documentElement.classList.remove('dark')
+                document.getElementById('theme-icon').classList.replace('fa-moon', 'fa-sun')
+            }
+            
+            // Keyboard escape support
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const openModals = document.querySelectorAll('.fixed.flex')
+                    if (openModals.length) {
+                        openModals.forEach(modal => {
+                            modal.classList.add('hidden')
+                            modal.classList.remove('flex')
+                        })
+                    }
+                }
+            })
+            
+            // Make color picker interactive immediately when opened (already handled)
+            console.log('%c✅ Open Tools Hub initialized successfully!', 'color:#fde047; font-family:monospace')
+        }
+        
+        // Boot app
+        window.onload = initialize
+    </script>
+</body>
+</html>
